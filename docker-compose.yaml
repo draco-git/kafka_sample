@@ -1,0 +1,72 @@
+#version: '3.8'
+#
+#services:
+#  kafka:
+#    image: confluentinc/cp-kafka:7.8.3
+#    container_name: kafka
+#    ports:
+#      - "9092:9092"
+#
+#    environment:
+#      KAFKA_KRAFT_MODE: 'true'
+##     system built in system ot manage own metadata to manage broker coordination internally
+##     replaces zookeeper
+#      CLUSTER_ID: 'randomID'
+#      KAFKA_NODE_ID: 1
+##      Basically kafka is like a cluster which has group of nodes in it , we cal them as brokers
+##      at any point of time only one broker will work as controller broker. this is like administrator for the cluster
+##      the NODE_ID tells the ID we use for broker and also we are saying to have only one node for now
+#      KAFKA_PROCESS_ROLES: broker,controller
+##      tells node work as broker and controller , manages clu
+#      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+##      tells which can vote for important cluster operations. so only one node will act as a conroller remaining are like
+##      passive voters, if anything happens to the active node then passive one will become active
+#      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+##        when we set replication factor to 1 , thhis mean there is only one copy of metadata keeps tracks fo messages that
+##       each consumer has read. So kafka stores the metadata, as we are using 1 then
+##       if kafka crashes then the metadata will be lost, default value is 3.
+#      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0.9093
+#      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://0.0.0.0:9092
+#      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+#
+#      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+##      this if where all data files , broker logs , controller metadata will be stored
+#
+#    volumes:
+#      - kafka_kraft:/var/lib/kafka/data
+#
+#
+#volumes:
+#  kafka_kraft:
+
+
+version: '3.8'
+
+services:
+  kafka:
+    image: confluentinc/cp-kafka:7.8.3
+    container_name: kafka
+    ports:
+      - "9092:9092"
+
+    environment:
+      KAFKA_KRAFT_MODE: 'true'
+
+      CLUSTER_ID: '1L6g7nGhU-eAKfL--X25wo'
+      KAFKA_NODE_ID: 1
+
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+
+    volumes:
+      - kafka_kraft:/var/lib/kafka/data
+
+volumes:
+  kafka_kraft:
